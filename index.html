@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NIF Regional</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NIF Regional">
+<meta name="theme-color" content="#14235e">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6fb;color:#10183a}
+.l{padding:60px 24px;text-align:center}
+.l img{width:72px;height:72px;border-radius:16px}
+.l button{margin-top:16px;min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#f5c400;color:#14235e;font:inherit;font-weight:700}
+</style>
+</head>
+<body>
+<div class="l" id="l"><img src="icon-192.png" alt=""><p>Laddar NIF Regional...</p></div>
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbydTg7sOsAci0YQGKBEcBar8oymf3gWQWJ86Y_UALpahetYJPsQRVh3jvb7I5O8ZjM/exec';
+  var HUVUD = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' +
+    '<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">' +
+    '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">' +
+    '<meta name="apple-mobile-web-app-title" content="NIF Regional"><meta name="theme-color" content="#14235e"><title>NIF Regional</title>' +
+    '<script>window.NIF_EGEN = 1;(function () {' +
+    'var API = ' + JSON.stringify(API) + ';' +
+    'function R(s, f) { this.s = s; this.f = f; }' +
+    'R.prototype.withSuccessHandler = function (s) { return new R(s, this.f); };' +
+    'R.prototype.withFailureHandler = function (f) { return new R(this.s, f); };' +
+    'R.prototype.api = function (q) { var s = this.s, f = this.f;' +
+    'fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(q) })' +
+    '.then(function (r) { return r.json(); }).then(function (d) { if (s) s(d); }, function (e) { if (f) f(e); }); };' +
+    'window.google = { script: { run: new R(null, null) } };' +
+    '})();<\/script>';
+  function visa(html) {
+    var i = html.indexOf('<head>');
+    html = i >= 0 ? html.slice(0, i + 6) + HUVUD + html.slice(i + 6) : HUVUD + html;
+    html = html.replace('<base target="_top">', '');
+    document.open(); document.write(html); document.close();
+  }
+  var sparad = null;
+  try { sparad = localStorage.getItem('nifHtml'); } catch (e) { }
+  fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'html' }) })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (!d || !d.html) throw new Error('tomt');
+      try { localStorage.setItem('nifHtml', d.html); } catch (e) { }
+      if (!sparad) visa(d.html);
+    })
+    .catch(function () {
+      if (sparad) return;
+      document.getElementById('l').innerHTML = '<img src="icon-192.png" alt=""><p>Kunde inte ladda appen. Kontrollera internet och försök igen.</p><button onclick="location.reload()">Försök igen</button>';
+    });
+  if (sparad) setTimeout(function () { visa(sparad); }, 0);
+})();
+</script>
+</body>
+</html>
