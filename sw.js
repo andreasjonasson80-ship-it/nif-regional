@@ -3,7 +3,7 @@ self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 self.addEventListener('push', function (e) {
   e.waitUntil((async function () {
-    var titel = 'NIF Regional', text = 'Du har något nytt i appen.';
+    var titel = 'NIF F15/F16', text = 'Du har något nytt i appen.';
     try {
       var sub = await self.registration.pushManager.getSubscription();
       var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'notisText', endpoint: sub ? sub.endpoint : '' }) });

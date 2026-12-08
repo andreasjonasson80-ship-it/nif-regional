@@ -1,13 +1,21 @@
 {
-  "name": "NIF Regional",
-  "short_name": "NIF Regional",
+  "name": "NIF F15/F16",
+  "short_name": "NIF F15/F16",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f6fb",
   "theme_color": "#14235e",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
